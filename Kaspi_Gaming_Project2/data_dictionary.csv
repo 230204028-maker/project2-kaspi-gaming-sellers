@@ -1,0 +1,20 @@
+column,meaning,data_type,unit,allowed_range,missing_value_code_and_handling,source
+scenario_id,Identifier of matched hypothetical basket,categorical ID,none,SC00001..SC03600,none,synthetic
+period,Tariff year,integer,year,2025 or 2026,none,synthetic
+order_date,Illustrative calendar date within same comparative season,date ISO8601,date,2025/2026 Feb 3-Jun 28,none,synthetic
+seller_id,Anonymous simulated seller reference,categorical ID,none,SELLER_001..SELLER_080,none,synthetic
+product_category,Gaming-product grouping,categorical,none,6 named categories,none,synthetic
+sale_price_kzt,Assumed one-basket sale price,numeric,KZT,">0; approx 1,000..390,000",raw: blank means unknown; pair dropped,synthetic
+shipping_weight_kg,Assumed packed weight,numeric,kg,>0; approx 0.1..11,raw: empty/<=0; category median imputed,synthetic
+delivery_route,Mode of seller delivery,categorical,none,city; national; express,none,synthetic
+origin_city,Seller origin city (city-level only),categorical,none,Almaty; Astana; Shymkent; Karaganda,none,synthetic
+destination_city,Hypothetical destination city (city level),categorical,none,6 Kazakh cities or Unknown,raw: blank; clean: Unknown,synthetic
+assumed_cogs_share,Illustrative product acquisition cost/price,numeric,fraction,0.68..0.90,none,synthetic assumption
+vat_rate,VAT applied to seller shipping rate,numeric,fraction,0.12 (2025); 0.16 (2026),none,official tax rate
+delivery_fee_net_kzt,Published base seller shipping tariff,numeric,KZT,">=0, tier-dependent",none,official Kaspi tariffs calculated
+delivery_fee_gross_kzt,"Tariff plus VAT, BEFORE any subsidies or offsets",numeric,KZT,>=0,none,tariff + statutory VAT calculation
+delivery_burden_pct,VAT-inclusive shipping charge / order price * 100,numeric,%,>=0,none,derived model target
+assumed_cogs_kzt,Simulated acquisition cost per basket,numeric,KZT,>=0,none,synthetic assumption
+contribution_after_shipping_kzt,Price minus assumed COGS minus gross shipping; EXCLUDES commission,numeric,KZT,may be negative,none,illustrative model output
+contribution_after_shipping_pct,Contribution after shipping / order price *100; EXCLUDES commission,numeric,%,may be negative,none,illustrative model output
+data_type,Data provenance warning,categorical constant,none,SYNTHETIC ORDERS + OFFICIAL PUBLISHED TARIFFS,none,provenance
